@@ -1,5 +1,5 @@
 import { stringify } from 'qs-esm';
-import { decode } from './lib.js';
+import { decode, hasOwn } from './lib.js';
 import Route from './Route.js';
 
 /**
@@ -268,8 +268,8 @@ export default class Router extends String {
             );
         } else if (
             segments.length === 1 &&
-            !params.hasOwnProperty(segments[0].name) &&
-            (params.hasOwnProperty(Object.values(route.bindings)[0]) || params.hasOwnProperty('id'))
+            !hasOwn(params, segments[0].name) &&
+            (hasOwn(params, Object.values(route.bindings)[0]) || hasOwn(params, 'id'))
         ) {
             // If there is only one template segment and `params` is an object, that object is
             // ambiguous—it could contain the parameter key and value, or it could be an object
@@ -326,9 +326,9 @@ export default class Router extends String {
                 return { ...result, [key]: value };
             }
 
-            const binding = value.hasOwnProperty(bindings[key])
+            const binding = hasOwn(value, bindings[key])
                 ? bindings[key]
-                : value.hasOwnProperty('id')
+                : hasOwn(value, 'id')
                   ? 'id'
                   : undefined;
 

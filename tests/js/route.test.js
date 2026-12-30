@@ -707,6 +707,23 @@ describe('route()', () => {
         expect(JSON.stringify(route().routeParams)).toBe(JSON.stringify({ post: '1' }));
     });
 
+    test('can generate a URL using the route parameters from the current URL', () => {
+        global.window.location.href = 'https://ziggy.dev/posts/1?foo=bar';
+        global.window.location.host = 'ziggy.dev';
+        global.window.location.pathname = '/posts/1';
+        global.window.location.search = '?foo=bar';
+
+        expect(route('posts.show', route().routeParams)).toBe('https://ziggy.dev/posts/1');
+        expect(route().current('posts.show', route().routeParams)).toBe(true);
+    });
+
+    test('can generate a URL using objects with no prototype', () => {
+        const post = Object.assign(Object.create(null), { id: 1 });
+
+        expect(route('posts.show', post)).toBe('https://ziggy.dev/posts/1');
+        expect(route('posts.show', { post })).toBe('https://ziggy.dev/posts/1');
+    });
+
     test('can extract only query parameters from the current URL', () => {
         global.window.location.href = 'https://ziggy.dev/posts/1?post=2&foo=bar';
         global.window.location.host = 'ziggy.dev';
