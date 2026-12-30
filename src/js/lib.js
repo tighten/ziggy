@@ -8,3 +8,8 @@ export function decode(value) {
         }
     });
 }
+
+// Also works for objects without a prototype, e.g. named capture groups
+export function hasOwn(object, key) {
+    return Object.prototype.hasOwnProperty.call(object, key);
+}
